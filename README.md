@@ -1,4 +1,4 @@
-# Nexus v0.6 — Cinematic Intelligence
+# Nexus v0.7 — Cinematic Intelligence
 
 A responsive personal AI project intelligence prototype with a mountain-inspired interface.
 
@@ -22,6 +22,11 @@ Re-import updated exports to append compatible conversation histories. Identical
 
 ## Tests
 Run `node tests/import-regression.cjs` from the repository root using Node.js. No npm dependencies required. This covers 11 regression assertions plus JavaScript syntax checks; browser and Android interaction testing is separate.
+
+## Project review queue (v0.7)
+The Intelligence page ranks projects using user-selected priorities, candidate blockers, unverified completion claims, missing or stale AI assessments and inactivity in imported records. A 14-day inactivity signal is a review suggestion, not proof that work has stalled. Set priorities, follow-up notes and optional review dates in each project overview. Deferred projects are excluded from the active review batch and home next-action list until their review date. Marking a snapshot reviewed does not close tasks.
+
+Prepare a batch request for up to six projects with missing or outdated assessments, review its contents, and manually paste it into an authorized AI assistant. Import the returned batch JSON; validation rejects stale fingerprints, duplicate projects and unknown evidence IDs before saving. Requests larger than 180,000 characters require individual assessment requests. No automatic account access, external requests, background notifications or embedded model inference is implemented. Follow-up settings are stored in the browser; project renames/merges may require re-entering them. Backup import does not yet restore follow-up settings or AI assessments.
 
 ## Current limitations
 The analysis engine is rule-based, primarily English-language. Progress reflects detected tasks, not overall project completion. Conversation synchronization, native Android APK and real language model inference are not implemented. The local model assessment interface supports file exchange; its optional desktop companion and original separate source/test bundle are not included in this standalone repository import. Browser storage is local, best-effort and not encrypted.
