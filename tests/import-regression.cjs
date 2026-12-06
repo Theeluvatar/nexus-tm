@@ -6,7 +6,7 @@ const src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const scripts=[...src.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
 const window={};
 for(let i=0;i<2;i++)new Function('window','module',scripts[i])(window,undefined);
-new Function(scripts[2]);
+for(let i=2;i<scripts.length;i++)new Function(scripts[i]);
 const N=window.Nexus,I=window.NexusIntel;
 const chat=(id,title,messages,source='ChatGPT')=>N.normalize({id,title,source,messages})[0];
 const m=(text,date='2026-11-01')=>({role:'user',text,date});
@@ -30,3 +30,24 @@ assert.equal(N.linkSuggestions(gs,{[links[0].id]:true}).length,0);
 const z=chat('z','Orchard reader accessibility review',[m('Unrelated finance accounting spreadsheet.')],'Other');
 assert.equal(N.linkSuggestions(N.group([x,z],{[x.id]:'Orchard reader Android',[z.id]:'Orchard reader accessibility'})).length,0);
 console.log('11 import regression assertions and script syntax checks passed');
+
+const multi=N.normalize({id:'lang',title:'Language test',source:'Other',messages:[
+m('À faire : vérifier le dossier technique.\nالخطوات التالية: مراجعة تقرير المشروع'),
+{role:'assistant',text:'Terminé : vérifier le dossier technique.',date:'2026-11-02'},
+m('تم الإنجاز: مراجعة تقرير المشروع\nDécision : conserver les fichiers locaux.','2026-11-03')
+]})[0];
+const mg=N.group([multi])[0], mr=I.assess(mg);
+assert.equal(mr.length,2);
+assert.ok(mr.some(r=>r.status==='review'));
+assert.ok(mr.some(r=>r.status==='reconciled'));
+assert.ok(mg.events.some(e=>e.kind==='decision'));
+const oldProject=N.group([old])[0], job=I.job(oldProject);
+const q=I.reviewQueue([oldProject],{},{},{},'2026-12-06');
+assert.ok(q[0].stalled);
+assert.equal(I.batchJob(q).jobs[0].fingerprint,job.fingerprint);
+const good={schema:'nexus.assessment.v1',project:job.project,fingerprint:job.fingerprint,findings:[{kind:'pending',text:'Test document imports',evidence:[job.messages[0].id]}]};
+assert.equal(I.validateBatch([oldProject],JSON.stringify({schema:'nexus.batch.assessment.v1',assessments:[good]}))[oldProject.id].findings.length,1);
+assert.throws(()=>I.validateBatch([oldProject],JSON.stringify({schema:'nexus.batch.assessment.v1',assessments:[{...good,fingerprint:'stale'}]})));
+assert.ok(src.includes('rel="manifest"'));
+assert.ok(src.includes('serviceWorker.register'));
+console.log('10 additional multilingual, review and installation assertions passed');
