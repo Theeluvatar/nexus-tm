@@ -1,4 +1,4 @@
-# Nexus v0.8 — Cinematic Intelligence
+# Nexus v1.0 Beta — Cinematic Intelligence
 
 A responsive personal AI project intelligence prototype with a mountain-inspired interface.
 
@@ -21,7 +21,7 @@ The Overview tab shows per-source imported activity, candidate tasks and matched
 Re-import updated exports to append compatible conversation histories. Identical and shorter matching copies are ignored; divergent histories are queued for explicit comparison, with the existing version retained. The Import page shows the latest import result and up to 20 locally retained conflicts. The Intelligence page suggests possible links using shared title and user-message terms (up to 100 projects, 12 suggestions); confirm or dismiss each match. These are lexical suggestions, not semantic AI analysis. No live account access is implied.
 
 ## Tests
-Run `node tests/import-regression.cjs` from the repository root using Node.js. No npm dependencies required. This covers 21 regression assertions plus JavaScript syntax checks; browser and Android interaction testing is separate.
+Run `node tests/import-regression.cjs` from the repository root using Node.js. No npm dependencies required. This covers 30 regression assertions plus JavaScript syntax checks; browser and Android interaction testing is separate.
 
 ## Project review queue (v0.7)
 The Intelligence page ranks projects using user-selected priorities, candidate blockers, unverified completion claims, missing or stale AI assessments and inactivity in imported records. A 14-day inactivity signal is a review suggestion, not proof that work has stalled. Set priorities, follow-up notes and optional review dates in each project overview. Deferred projects are excluded from the active review batch and home next-action list until their review date. Marking a snapshot reviewed does not close tasks.
@@ -35,8 +35,14 @@ Basic explicitly labeled French and Arabic tasks, decisions, blockers and comple
 
 GitHub Actions runs the regression script and checks service-worker syntax on pushes to main and pull requests. See the repository Actions tab for actual run outcomes.
 
+## Experimental on-device AI (v1.0 Beta)
+Open a project’s Intelligence tab and select Analyze on this device. The experimental WebLLM worker downloads the selected Qwen model and runtime from third-party hosts. It requires HTTPS or localhost, WebGPU and sufficient memory. Use fictional data first; third-party code has not undergone a security audit. Actual model inference and device performance are not verified. The adapter divides full snapshots into at most 12 segments, each up to 2,600 UTF-8 bytes including prompt overhead. It rejects over-limit projects rather than silently omitting data. Segment findings are combined with original evidence references, not globally reconciled; conflicting interpretations require review. Manual full-snapshot assessment remains available. No automatic account synchronization or native APK is included.
+
+## Web deployment
+The public repository is ready for branch-based GitHub Pages hosting. In repository Settings > Pages, choose Deploy from a branch, main, /(root), and Save. Verify the published URL shown there, then open it in a compatible mobile browser and test installation. Do not upload private conversation data to the repository. Pages settings have not been changed by this release.
+
 ## Current limitations
-The analysis engine is rule-based, primarily English-language. Progress reflects detected tasks, not overall project completion. Conversation synchronization, native Android APK and real language model inference are not implemented. The local model assessment interface supports file exchange; its optional desktop companion and original separate source/test bundle are not included in this standalone repository import. Browser storage is local, best-effort and not encrypted.
+The analysis engine is rule-based, primarily English-language. Progress reflects detected tasks, not overall project completion. Conversation synchronization and native Android APK are not implemented. The experimental language model adapter is implemented but actual inference is unverified. The local model assessment interface supports file exchange; its optional desktop companion and original separate source/test bundle are not included in this standalone repository import. Browser storage is local, best-effort and not encrypted.
 
 ## Privacy
 This is a public repository. Do not commit personal conversation exports, project records, credentials, backups, model jobs or assessments. Keep those files private and process only data you are authorized to use.
