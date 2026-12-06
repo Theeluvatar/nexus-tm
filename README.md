@@ -1,4 +1,4 @@
-# Nexus v0.5 — Cinematic Intelligence
+# Nexus v0.6 — Cinematic Intelligence
 
 A responsive personal AI project intelligence prototype with a mountain-inspired interface.
 
@@ -17,8 +17,14 @@ Open a project, select Intelligence, and prepare an assessment request. Review t
 
 The Overview tab shows per-source imported activity, candidate tasks and matched user-reported completions.
 
+## Incremental imports and project links
+Re-import updated exports to append compatible conversation histories. Identical and shorter matching copies are ignored; divergent histories are queued for explicit comparison, with the existing version retained. The Import page shows the latest import result and up to 20 locally retained conflicts. The Intelligence page suggests possible links using shared title and user-message terms (up to 100 projects, 12 suggestions); confirm or dismiss each match. These are lexical suggestions, not semantic AI analysis. No live account access is implied.
+
+## Tests
+Run `node tests/import-regression.cjs` from the repository root using Node.js. No npm dependencies required. This covers 11 regression assertions plus JavaScript syntax checks; browser and Android interaction testing is separate.
+
 ## Current limitations
-The analysis engine is rule-based, primarily English-language. Progress reflects detected tasks, not overall project completion. Conversation synchronization, native Android APK and real language model inference are not implemented. The local model assessment interface supports file exchange; its optional desktop companion and separate source/test bundle are not included in this standalone repository import. Browser storage is local, best-effort and not encrypted.
+The analysis engine is rule-based, primarily English-language. Progress reflects detected tasks, not overall project completion. Conversation synchronization, native Android APK and real language model inference are not implemented. The local model assessment interface supports file exchange; its optional desktop companion and original separate source/test bundle are not included in this standalone repository import. Browser storage is local, best-effort and not encrypted.
 
 ## Privacy
 This is a public repository. Do not commit personal conversation exports, project records, credentials, backups, model jobs or assessments. Keep those files private and process only data you are authorized to use.
