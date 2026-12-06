@@ -1,0 +1,25 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.nexustm.mobile'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.nexustm.mobile'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0-beta'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/nexusAssets'))
+}
+tasks.register('syncNexusAssets', Copy) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html', 'manifest.webmanifest', 'icons/**'
+    }
+    into layout.buildDirectory.dir('generated/nexusAssets')
+}
+tasks.named('preBuild').configure { dependsOn tasks.named('syncNexusAssets') }
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
