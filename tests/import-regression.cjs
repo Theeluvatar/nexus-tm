@@ -51,3 +51,18 @@ assert.throws(()=>I.validateBatch([oldProject],JSON.stringify({schema:'nexus.bat
 assert.ok(src.includes('rel="manifest"'));
 assert.ok(src.includes('serviceWorker.register'));
 console.log('10 additional multilingual, review and installation assertions passed');
+
+const big=N.normalize({id:'long',title:'Long project',source:'Other',messages:[m('We need to test the parser. '+'a'.repeat(3500)),{role:'assistant',text:'Please check imports.',date:'2026-11-02'}]})[0];
+const bj=I.job(N.group([big])[0]),segs=I.planLocalSegments(bj),requests=I.segmentRequests(bj);
+assert.ok(segs.length>1);
+assert.equal(segs.flatMap(x=>x.messages).filter(m=>m.id===bj.messages[0].id).map(m=>m.text.replace(/^\[Message excerpt; not the entire message\] /,'')).join(''),bj.messages[0].text);
+assert.ok(requests.every(x=>Buffer.byteLength(x.prompt,'utf8')<=2600));
+assert.ok(requests.every(x=>x.prompt.includes('at most 3 objects')));
+const raws=segs.map((seg,i)=>JSON.stringify({findings:[{kind:'pending',text:'Finding '+i,refs:[1]}]}));
+const combined=I.combineSegmentResults(bj,raws);
+assert.equal(combined.findings.length,segs.length);
+assert.ok(combined.findings.every(f=>bj.messages.some(m=>m.id===f.evidence[0])));
+assert.throws(()=>I.combineSegmentResults(bj,raws.slice(1)));
+assert.throws(()=>I.combineSegmentResults(bj,raws.map((x,i)=>i?x:JSON.stringify({findings:[{kind:'pending',text:'invalid',refs:[999]}]}))));
+assert.throws(()=>I.planLocalSegments({...bj,messages:[{...bj.messages[0],text:'x'.repeat(50000)}]}));
+console.log('9 segmented inference adapter assertions passed');
