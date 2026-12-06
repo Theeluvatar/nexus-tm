@@ -1,4 +1,4 @@
-# Nexus v0.4 — Cinematic Intelligence
+# Nexus v0.5 — Cinematic Intelligence
 
 A responsive personal AI project intelligence prototype with a mountain-inspired interface.
 
@@ -11,6 +11,11 @@ Download `index.html` and open it in a compatible browser. The HTML contains the
 - Reconcile basic task completion claims across imported conversations.
 - Generate project handovers and export local backups.
 - Review fictional sample data before importing your own.
+
+## AI assessment workflow
+Open a project, select Intelligence, and prepare an assessment request. Review the conversation data before sharing it with an assistant you already use. Paste or import the resulting JSON assessment. Nexus checks the snapshot fingerprint and evidence IDs, displays findings and flags assessments that become stale. It does not automatically send data to a provider or change completion status based on AI findings.
+
+The Overview tab shows per-source imported activity, candidate tasks and matched user-reported completions.
 
 ## Current limitations
 The analysis engine is rule-based, primarily English-language. Progress reflects detected tasks, not overall project completion. Conversation synchronization, native Android APK and real language model inference are not implemented. The local model assessment interface supports file exchange; its optional desktop companion and separate source/test bundle are not included in this standalone repository import. Browser storage is local, best-effort and not encrypted.
